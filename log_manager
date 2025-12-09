@@ -1,0 +1,22 @@
+#!/bin/bash
+log_dir="/var/log"
+compress_after_days=3
+delete_after_days=3
+archive_mod="daily"
+archive_dir="/var/log/archive"
+mkdir -p "$archive_dir"
+echo "compressing logs older than $compress_after_days days"
+find "$lod_dir" -type f -name ".log" -mtime +$compress_after_days -exec gzip {} \;
+echo " deleting logs older than $delete_after_days days "
+find "$log_dir" -type f -name "*.gz" -mtime +$delete_after_days -delete
+date=$(date +%Y-%m-%d)
+week=$(date +%Y-week-%V)
+if ["$archive_mod"=="daily" ];then
+archive_name="$archive-dir/daily-$date.tar.gz"
+tar -czf "$archive_name" "$log-dir"/*.log* 2>/dev/null
+elif [ "$archive_mod" == "weekly" ]; then
+archive_name="$archive_dir/weekly-$week.tar.gz"
+tar -czf "$archive_name" "$log_dir/*.log* 2>/dev/null
+fi
+echo "log mainteanance completed"
+
